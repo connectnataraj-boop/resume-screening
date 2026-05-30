@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+langchain
+langchain-groq
+pypdf
+pydantic
+python-dotenv
+requests
