@@ -163,7 +163,7 @@ AI Engineer | Deep Learning & Gen AI
 connectnataraj@outlook.com
 Tirupur, Tamil Nadu, India
 GitHub: https://github.com/your-username
-LinkedIn: https://linkedin.com/in/your-profile
+LinkedIn: https://linkedin.com/in/nataraj-sb-b5a84a3b7
 
 ---
 
