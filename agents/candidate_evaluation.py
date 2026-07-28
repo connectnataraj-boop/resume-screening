@@ -11,7 +11,8 @@ load_dotenv()
 
 class CandidateEvaluation(BaseModel):
     candidate_status: str = Field(..., description="'selected' or 'rejected'")
-    reason: str = Field(..., description="Explain the reason in detail, minimum 2-3 lines")
+    reason: str = Field(...,
+                        description="Explain the reason in detail, minimum 2-3 lines")
     matched_skills: List[str] = Field(default_factory=list)
     skills_matched_percentage: float = Field(..., ge=0, le=100)
     work_experience: int = Field(..., ge=0, description="Years of experience")
@@ -20,9 +21,9 @@ class CandidateEvaluation(BaseModel):
 def evaluate_candidate(resume_details: str, jd: str):
 
     llm = ChatGroq(
-        api_key=os.getenv("qwen/qwen3.6-27b"),
-        model="llama-3.3-70b-versatile",
-        temperature=0.0,
+        api_key=os.getenv("LLAMA_API_KEY"),
+        model="openai/gpt-oss-120b",
+        temperature=0.0
     )
 
     structured_llm = llm.with_structured_output(CandidateEvaluation)
