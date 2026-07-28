@@ -20,14 +20,17 @@ class Extract_text(BaseModel):
                                            description="Years of work experience as integer")
     skills: Optional[List[str]] = Field(default=[],
                                         description="List of key skills mentioned")
-    certifications: Optional[List[str]] = Field(default=[],
+    certifications: Optional[List[str]] = Field(default=None,
                                                 description="List of certifications")
 
 
 def extract_info(text: str) -> Extract_text:
 
-    llm = ChatGroq(api_key=os.getenv("LLAMA_API_KEY"),
-                   model="qwen/qwen3.6-27b", temperature=0.0,)
+    llm = ChatGroq(
+        api_key=os.getenv("LLAMA_API_KEY"),
+        model="openai/gpt-oss-120b",
+        temperature=0.0
+    )
 
     structured_llm = llm.with_structured_output(Extract_text)
 
