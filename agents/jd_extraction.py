@@ -19,8 +19,11 @@ class Extract_text(BaseModel):
 
 def jd_extract(text: str) -> Extract_text:
 
-    llm = ChatGroq(api_key=os.getenv("LLAMA_API_KEY"),
-                   model="qwen/qwen3.6-27b", temperature=0.0,)
+    llm = ChatGroq(
+        api_key=os.getenv("LLAMA_API_KEY"),
+        model="openai/gpt-oss-120b",
+        temperature=0.0
+    )
 
     structured_llm = llm.with_structured_output(Extract_text)
 
