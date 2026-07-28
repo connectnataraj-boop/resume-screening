@@ -20,7 +20,7 @@ class CandidateEvaluation(BaseModel):
 def evaluate_candidate(resume_details: str, jd: str):
 
     llm = ChatGroq(
-        api_key=os.getenv("LLAMA_API_KEY"),
+        api_key=os.getenv("qwen/qwen3.6-27b"),
         model="llama-3.3-70b-versatile",
         temperature=0.0,
     )
